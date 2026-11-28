@@ -24,7 +24,7 @@ optdepends=(
   'mermaid-cli: draw Mermaid diagrams'
 )
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('9cb1177fce8cb62490b93e3d2b5e5fce8a780a09624b583be08c8ebb15507184')
 
 build() {
   cd "$_pkgname-$pkgver"
