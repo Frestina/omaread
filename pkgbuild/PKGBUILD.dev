@@ -19,6 +19,9 @@ sha256sums=()
 
 build() {
   cd "$startdir/.."
+  # From scratch: make does not see a changed VERSION in omaread.pro, and
+  # would keep the old version in the binary.
+  rm -rf build
   ./bin/build
 }
 

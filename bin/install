@@ -17,16 +17,23 @@ makepkg -fsi -p PKGBUILD.dev "$@"
 # this app only; the other one is left alone, since the two no longer share
 # any file.
 if LC_ALL=C pacman -Qi omaread 2>/dev/null | grep -q '^URL *: https://github.com/Frestina/omaread$'; then
+  # Markdown files that opened in the old omaread.desktop open in the new
+  # one. Asked before the removal: xdg-mime stops naming a .desktop file
+  # once it is gone.
+  types=""
+  if command -v xdg-mime >/dev/null 2>&1; then
+    for type in text/markdown text/x-markdown; do
+      if [ "$(xdg-mime query default "$type" 2>/dev/null)" = "omaread.desktop" ]; then
+        types="$types $type"
+      fi
+    done
+  fi
+
   echo "Removing the old omaread package; this app is now omaread-md."
   sudo pacman -R --noconfirm omaread
-fi
 
-# Markdown files that opened in the old omaread.desktop open in the new one.
-if command -v xdg-mime >/dev/null 2>&1; then
-  for type in text/markdown text/x-markdown; do
-    if [ "$(xdg-mime query default "$type" 2>/dev/null)" = "omaread.desktop" ] &&
-      [ ! -e /usr/share/applications/omaread.desktop ]; then
-      xdg-mime default omaread-md.desktop "$type"
-    fi
-  done
+  if [ -n "$types" ]; then
+    # shellcheck disable=SC2086 # one argument per type
+    xdg-mime default omaread-md.desktop $types
+  fi
 fi
