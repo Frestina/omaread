@@ -1,10 +1,10 @@
 QT += core gui widgets printsupport network quick quickcontrols2 dbus
 
 CONFIG += c++17 release
-TARGET = omaread
+TARGET = omaread-md
 TEMPLATE = app
 
-# The one place the version is written; omaread --version and the shortcuts
+# The one place the version is written; omaread-md --version and the shortcuts
 # window read it from here.
 VERSION = 0.5.1
 DEFINES += OMAREAD_VERSION=\\\"$$VERSION\\\"

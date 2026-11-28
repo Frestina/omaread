@@ -1,4 +1,4 @@
-# Omaread
+# Omaread Markdown
 
 A dead-simple Markdown reader for [Omarchy](https://omarchy.org), built with
 Qt Quick and C++. It shows a file the way GitHub shows it, follows the Omarchy
@@ -7,7 +7,8 @@ is modelled on [Omawrite](https://github.com/omacom/omawrite), and the two work
 as a pair: write in one, read in the other.
 
 Omaread is a community app. It is not made by, or affiliated with, the Omarchy
-team.
+team. It installs as `omaread-md`, since `omaread` is the name of another
+app, a book reader; the two can be installed side by side.
 
 <img width="1960" height="1200" alt="Omaread showing a project README in GitHub's light colours, with its contents beside the page" src="docs/omaread-light.png" />
 <img width="1960" height="1200" alt="The same README in GitHub's dark colours" src="docs/omaread-dark.png" />
@@ -22,12 +23,13 @@ git clone https://github.com/Frestina/omaread && cd omaread && ./bin/install
 
 This builds a package and installs it through pacman, which asks for your
 password, along with what Omaread needs. Run it again after a `git pull` to
-update.
+update. If you installed a version before 0.6.0, when the package was called
+`omaread`, it removes that old package and moves your `.md` default over.
 
 To make Omaread what opens `.md` files:
 
 ```sh
-xdg-mime default omaread.desktop text/markdown text/x-markdown
+xdg-mime default omaread-md.desktop text/markdown text/x-markdown
 ```
 
 Math and Mermaid diagrams are optional. Without them, a formula or diagram
@@ -41,7 +43,7 @@ sudo pacman -S mermaid-cli       # Mermaid diagrams
 To uninstall:
 
 ```sh
-sudo pacman -R omaread
+sudo pacman -R omaread-md
 ```
 
 ## Features
@@ -130,9 +132,9 @@ sudo pacman -R omaread
 
 ## Command line
 
-`omaread FILE` opens a Markdown file. `omaread` alone opens an empty window to
-drop a file on. `omaread --help` and `omaread --version` answer in the terminal
-without opening a window.
+`omaread-md FILE` opens a Markdown file. `omaread-md` alone opens an empty
+window to drop a file on. `omaread-md --help` and `omaread-md --version` answer
+in the terminal without opening a window.
 
 ## Privacy and safety
 
@@ -155,7 +157,7 @@ only when you have installed them.
 
 Omaread keeps its settings (text size, whether the contents show, window size)
 in `~/.config/omaread`, and drawn formulas and diagrams in
-`~/.cache/omaread/figures`, where they are cleared a month after they were
+`~/.cache/omaread/omaread/figures`, where they are cleared a month after they were
 drawn.
 
 ## Development
@@ -167,7 +169,7 @@ build, a C++17 compiler such as `gcc` and `make`.
 ```sh
 ./bin/build
 ./bin/test
-./build/omaread README.md
+./build/omaread-md README.md
 ```
 
 `bin/test` runs the Qt test suite with the offscreen platform, so it does not

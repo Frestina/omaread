@@ -1229,8 +1229,26 @@ private slots:
     }
 
     void versionAnswersWithoutAWindow() {
-        QCOMPARE(Cli::handleArguments(QStringList{"omaread", "--version"}, "1.2.3"), std::optional<int>(0));
-        QCOMPARE(Cli::handleArguments(QStringList{"omaread", "README.md"}, "1.2.3"), std::nullopt);
+        QCOMPARE(Cli::handleArguments(QStringList{"omaread-md", "--version"}, "1.2.3"), std::optional<int>(0));
+        QCOMPARE(Cli::handleArguments(QStringList{"omaread-md", "README.md"}, "1.2.3"), std::nullopt);
+        QVERIFY(Cli::usage().startsWith(QStringLiteral("Usage: omaread-md [FILE]\n")));
+    }
+
+    // The launcher entry, its icon and the window's app_id all have to name
+    // the same thing, or the launcher shows the window without its icon. None
+    // of them is "omaread", another app's name.
+    void installedFilesMatchTheCommand() {
+        QCOMPARE(QLatin1String(Cli::command), QLatin1String("omaread-md"));
+        const QString root = QStringLiteral(SOURCE_ROOT);
+        QFile desktop(root + QStringLiteral("/pkgbuild/omaread-md.desktop"));
+        QVERIFY(desktop.open(QIODevice::ReadOnly | QIODevice::Text));
+        const QStringList lines = QString::fromUtf8(desktop.readAll()).split(QLatin1Char('\n'));
+        QVERIFY(lines.contains(QStringLiteral("Name=Omaread Markdown")));
+        QVERIFY(lines.contains(QStringLiteral("Exec=omaread-md %f")));
+        QVERIFY(lines.contains(QStringLiteral("Icon=omaread-md")));
+        QVERIFY(lines.contains(QStringLiteral("StartupWMClass=omaread-md")));
+        QVERIFY(QFile::exists(root + QStringLiteral("/pkgbuild/omaread-md.svg")));
+        QCOMPARE(QLatin1String(Cli::displayName), QLatin1String("Omaread Markdown"));
     }
 };
 

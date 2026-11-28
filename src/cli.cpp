@@ -4,15 +4,16 @@
 
 QString Cli::usage() {
     return QStringLiteral(
-        "Usage: omaread [FILE]\n"
-        "\n"
-        "Shows FILE, a Markdown file, the way GitHub shows it, and follows it as\n"
-        "it changes. Omaread is a graphical app and keeps running until its\n"
-        "window is closed.\n"
-        "\n"
-        "Options:\n"
-        "  -h, --help     Show this message and exit\n"
-        "  -v, --version  Show the version and exit\n");
+               "Usage: %1 [FILE]\n"
+               "\n"
+               "Shows FILE, a Markdown file, the way GitHub shows it, and follows it as\n"
+               "it changes. %2 is a graphical app and keeps running until its\n"
+               "window is closed.\n"
+               "\n"
+               "Options:\n"
+               "  -h, --help     Show this message and exit\n"
+               "  -v, --version  Show the version and exit\n")
+        .arg(QLatin1String(command), QLatin1String(displayName));
 }
 
 std::optional<int> Cli::handleArguments(const QStringList &arguments, const QString &version) {
@@ -25,7 +26,7 @@ std::optional<int> Cli::handleArguments(const QStringList &arguments, const QStr
         return 0;
     }
     if (first == QLatin1String("-v") || first == QLatin1String("--version")) {
-        QTextStream(stdout) << QStringLiteral("omaread %1\n").arg(version);
+        QTextStream(stdout) << QStringLiteral("%1 %2\n").arg(QLatin1String(command), version);
         return 0;
     }
 

@@ -87,7 +87,7 @@ Popup {
                 }
 
                 Label {
-                    text: "Omaread " + Qt.application.version
+                    text: Qt.application.displayName + " " + Qt.application.version
                     color: win.colors.muted
                     font.family: backend.textFont
                     font.pixelSize: win.scaled(12)

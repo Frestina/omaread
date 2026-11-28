@@ -1,12 +1,12 @@
 [Desktop Entry]
 Type=Application
-Name=Omaread
+Name=Omaread Markdown
 GenericName=Markdown Reader
 Comment=Read Markdown files the way GitHub shows them
-Exec=omaread %f
-Icon=omaread
+Exec=omaread-md %f
+Icon=omaread-md
 Terminal=false
 Categories=Office;Viewer;
 MimeType=text/markdown;text/x-markdown;
 Keywords=markdown;read;readme;viewer;github;
-StartupWMClass=omaread
+StartupWMClass=omaread-md

@@ -28,11 +28,17 @@ int main(int argc, char *argv[]) {
     // A QApplication rather than a QGuiApplication, for the print dialog,
     // which is a widget.
     QApplication app(argc, argv);
+    // The application and organisation names place the settings and the
+    // cache (~/.config/omaread, ~/.cache/omaread/omaread), so they stay as
+    // they were before the app was installed as omaread-md.
     app.setApplicationName(QStringLiteral("omaread"));
     app.setApplicationVersion(QStringLiteral(OMAREAD_VERSION));
+    app.setApplicationDisplayName(QLatin1String(Cli::displayName));
     app.setOrganizationName(QStringLiteral("omaread"));
-    app.setDesktopFileName(QStringLiteral("omaread"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("omaread")));
+    // Matches the window to omaread-md.desktop and its icon, through the
+    // Wayland app_id.
+    app.setDesktopFileName(QLatin1String(Cli::command));
+    app.setWindowIcon(QIcon::fromTheme(QLatin1String(Cli::command)));
 
     QQuickStyle::setStyle(QStringLiteral("Material"));
 

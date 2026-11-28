@@ -1,7 +1,7 @@
 # Builds the working tree, for ./bin/install; the release recipe is PKGBUILD.
 # Maintainer: Frestina
 
-pkgname=omaread
+pkgname=omaread-md
 pkgver=$(sed -n 's/^VERSION *= *//p' "$startdir/../omaread.pro")
 pkgrel=1
 pkgdesc='Read Markdown files the way GitHub shows them, built with Qt Quick'
@@ -24,8 +24,8 @@ build() {
 
 package() {
   cd "$startdir/.."
-  install -Dm755 build/omaread "$pkgdir/usr/bin/omaread"
+  install -Dm755 build/omaread-md "$pkgdir/usr/bin/omaread-md"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
-  install -Dm644 pkgbuild/omaread.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/omaread.svg"
-  install -Dm644 pkgbuild/omaread.desktop "$pkgdir/usr/share/applications/omaread.desktop"
+  install -Dm644 pkgbuild/omaread-md.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/omaread-md.svg"
+  install -Dm644 pkgbuild/omaread-md.desktop "$pkgdir/usr/share/applications/omaread-md.desktop"
 }

@@ -7,6 +7,8 @@ LIBS += -lcmark-gfm-extensions -lcmark-gfm -lKF6SyntaxHighlighting
 INCLUDEPATH += /usr/include/KF6/KSyntaxHighlighting
 
 INCLUDEPATH += ../src
+# For the files that are installed beside the binary, such as the .desktop file.
+DEFINES += SOURCE_ROOT=\\\"$$PWD/..\\\"
 SOURCES += \
     tst_omaread.cpp \
     ../src/backend.cpp \

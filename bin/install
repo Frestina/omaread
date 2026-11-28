@@ -10,4 +10,23 @@ if ! command -v makepkg >/dev/null 2>&1; then
 fi
 
 cd "$PKGBUILD_DIR"
-exec makepkg -fsi -p PKGBUILD.dev "$@"
+makepkg -fsi -p PKGBUILD.dev "$@"
+
+# Up to 0.5.1 this app was installed as the package and command "omaread",
+# which is now another app's name (a book reader). Remove the old copy of
+# this app only; the other one is left alone, since the two no longer share
+# any file.
+if LC_ALL=C pacman -Qi omaread 2>/dev/null | grep -q '^URL *: https://github.com/Frestina/omaread$'; then
+  echo "Removing the old omaread package; this app is now omaread-md."
+  sudo pacman -R --noconfirm omaread
+fi
+
+# Markdown files that opened in the old omaread.desktop open in the new one.
+if command -v xdg-mime >/dev/null 2>&1; then
+  for type in text/markdown text/x-markdown; do
+    if [ "$(xdg-mime query default "$type" 2>/dev/null)" = "omaread.desktop" ] &&
+      [ ! -e /usr/share/applications/omaread.desktop ]; then
+      xdg-mime default omaread-md.desktop "$type"
+    fi
+  done
+fi

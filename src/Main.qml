@@ -12,7 +12,7 @@ ApplicationWindow {
     minimumWidth: 480
     minimumHeight: 360
     visible: true
-    title: backend.fileName ? backend.fileName + " - Omaread" : "Omaread"
+    title: backend.fileName ? backend.fileName + " - " + Qt.application.displayName : Qt.application.displayName
 
     readonly property var colors: backend.colors
     // The desktop's text size knob (GNOME's text-scaling-factor, which
